@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>QQ Bot 一键安装器</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand"><span class="dot">🤖</span><span>QQ Bot 安装器</span></div>
+    <div id="sandboxBadge" class="sandbox-badge" style="display:none">🧪 沙盒测试模式</div>
+    <div class="sub">轻松给你的 QQ 装一个 AI 助手</div>
+    <ol class="steps" id="steps"></ol>
+    <div class="side-foot">v0.6.1 · 所有密钥只存本机，绝不上传</div>
+  </aside>
+  <main class="main">
+    <div class="topbar">
+      <span class="title" id="pageTitle">欢迎</span>
+      <span class="spacer"></span>
+      <span class="status-pill" id="topStatus"><span class="led idle"></span><span>未开始</span></span>
+      <button class="btn ghost sm" id="btnConsole" style="display:none">进控制台</button>
+    </div>
+    <div class="content" id="content"></div>
+  </main>
+</div>
+<div class="toast" id="toast"></div>
+<script src="app.js"></script>
+</body>
+</html>

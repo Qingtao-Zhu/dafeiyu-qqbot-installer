@@ -1,0 +1,77 @@
+{
+  "name": "qqbot-installer",
+  "version": "0.6.2",
+  "description": "QQ Bot one-click installer",
+  "main": "src/main.js",
+  "author": "Qingtao-Zhu",
+  "license": "PolyForm-Noncommercial-1.0.0",
+  "buildId": "0.6.2+build.20261214.1",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test test/*.test.js",
+    "dist": "electron-builder --win --x64",
+    "release": "node tools/release.cjs",
+    "dist:nsis": "electron-builder --win --x64 --config.nsis",
+    "dist:portable": "electron-builder --win --x64 --config.portable"
+  },
+  "dependencies": {
+    "adm-zip": "^0.5.16"
+  },
+  "devDependencies": {
+    "electron": "30.5.1",
+    "electron-builder": "25.1.8"
+  },
+  "build": {
+    "appId": "com.local.qqbotinstaller",
+    "productName": "QQBotInstaller",
+    "asar": true,
+    "files": [
+      "src/main.js",
+      "src/preload.js",
+      "src/core/**/*",
+      "renderer/**/*",
+      "package.json",
+      "node_modules/**/*",
+      "!node_modules/electron/**/*",
+      "!node_modules/electron-builder/**/*"
+    ],
+    "directories": {
+      "output": "dist"
+    },
+    "extraResources": [
+      {
+        "from": "resources/payload/qqbot-share-pack.zip",
+        "to": "payload/qqbot-share-pack.zip"
+      },
+      {
+        "from": "resources/tray.ico",
+        "to": "tray.ico"
+      }
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": false,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "QQ Bot 安装器"
+    },
+    "portable": {}
+  }
+}
